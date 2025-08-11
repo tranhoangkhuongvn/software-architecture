@@ -1,0 +1,38 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongo-db
+  labels:
+    app: mongo-db
+spec:
+  serviceName: "mongo-db"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo-db
+  template:
+    metadata:
+      labels:
+        app: mongo-db
+    spec:
+      containers:
+        - name: mongo-db
+          image: docker.io/library/mongo:8.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 27017
+          envFrom:
+            - configMapRef:
+                name: mongo-db-env
+          volumeMounts:
+            - name: nshop-apphost-3cfa67ceeb-mongo-db-data
+              mountPath: /data/db
+  volumeClaimTemplates:
+    - metadata:
+        name: nshop-apphost-3cfa67ceeb-mongo-db-data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi

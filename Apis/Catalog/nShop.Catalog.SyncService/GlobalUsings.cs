@@ -1,0 +1,9 @@
+﻿global using AutoMapper;
+global using MediatR;
+global using Microsoft.Extensions.Caching.Distributed;
+global using nShop.Catalog.DomainEvents;
+global using System.Text.Json;
+global using nShop.Catalog.SyncService;
+global using nShop.Infrastructure.KafkaPullService;
+global using nShop.Catalog.IntegrationEvents;
+global using Confluent.Kafka;

@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\nShop.Core.Api.Abstractions\nShop.Core.Api.Abstractions.csproj" />
+    <ProjectReference Include="..\nShop.Catalog.Abstractions\nShop.Catalog.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

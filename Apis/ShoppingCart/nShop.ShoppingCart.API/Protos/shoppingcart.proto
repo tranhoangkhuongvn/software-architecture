@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+option csharp_namespace = "nShop.ShoppingCart.API";
+
+package shoppingcart;
+
+service ShoppingCartService {
+  rpc CreateOrUpdate (GrpcCreateOrUpdateCartRequest) returns (GrpcCreateOrUpdateCartReply);
+  rpc GetCart (GrpcGetCartRequest) returns (GrpcGetCartResponse);
+}
+
+message GrpcCreateOrUpdateCartRequest {
+  GrpcCart cart = 1;
+}
+
+message GrpcCreateOrUpdateCartReply {
+GrpcCart cart = 1;
+}
+
+message GrpcCartItem {
+  string variant_id = 1;
+  string product_id = 2;
+  string variant_name = 3;
+  string product_name = 4;
+  int32 quantity = 5;
+  double price = 6;
+  double discount_price = 7;
+  string picture_url = 8;
+}
+
+message GrpcCart {
+  string id = 1;
+  string tenant_id = 2;
+  string buyer_id = 3;
+  repeated GrpcCartItem items = 4;
+}
+
+message GrpcItemQuantity {
+  string variant_id = 1;
+  int32 quantity = 2;
+}
+
+message GrpcGetCartRequest {
+  string cart_id = 1;
+}
+
+message GrpcGetCartResponse {
+  GrpcCart cart = 1;
+}
+
+
+

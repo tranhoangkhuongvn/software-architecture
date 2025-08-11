@@ -1,0 +1,19 @@
+resources:
+- statefulset.yaml
+- service.yaml
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+- name: event-store-env
+  literals:
+    - EVENTSTORE_CLUSTER_SIZE=1
+    - EVENTSTORE_RUN_PROJECTIONS=All
+    - EVENTSTORE_START_STANDARD_PROJECTIONS=true
+    - EVENTSTORE_HTTP_PORT=2113
+    - EVENTSTORE_INSECURE=true
+    - EVENTSTORE_ENABLE_ATOM_PUB_OVER_HTTP=true
+    - OTEL_EXPORTER_OTLP_ENDPOINT=http://aspire-dashboard:18889
+    - OTEL_SERVICE_NAME=event-store
+

@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+option csharp_namespace = "nShop.Shipping.Api";
+
+package shipping;
+
+service ShippingService {
+  rpc RegisterShippingProvider (GrpcRegisterShippingProviderRequest) returns (GrpcRegisterShippingProviderReply);
+  rpc GetShippingPrices (GrpcGetShippingPricesRequest) returns (GrpcGetShippingPricesResponse);
+}
+
+message GrpcRegisterShippingProviderRequest {
+  string provider_id = 1;
+  string tenant_id = 2;
+}
+
+message GrpcRegisterShippingProviderReply {
+}
+
+message GrpcGetShippingPricesRequest {
+  string tenant_id = 1;
+  GrpcShippingAddress from_address = 2;
+  GrpcShippingAddress to_address = 3;
+  repeated GrpcShippingProduct products = 4;
+}
+
+message GrpcGetShippingPricesResponse {
+	repeated GrpcShippingPrice shipping_prices = 1;
+}
+
+message GrpcShippingAddress {
+	string first_name = 1;
+	string last_name = 2;
+	string address = 3;
+	string city = 4;
+	string state = 5;
+	string postal_code = 6;
+	string country = 7;
+	string phone = 8;
+	string email = 9;
+}
+
+message GrpcShippingPrice {
+	string provider_id = 1;
+	string provider_name = 3;
+	string currency = 4;
+	double amount = 5;
+	string notes = 6;
+}
+
+message GrpcShippingProduct {
+	string product_id = 1;
+	string name = 2;
+	double weight = 3;
+	double length = 4;
+	double width = 5;
+	double height = 6;
+	string shipping_tags = 7;
+	bool is_fragile = 8;
+	bool is_flamable = 9;
+	bool is_hazardous = 10;
+	bool is_liquid = 11;
+	bool is_live = 12;
+	bool is_restricted = 13;
+	bool is_dangerous = 14;
+	bool is_refrigeration_required = 15;
+	bool is_insurance_required = 16;
+	bool is_tracking_required = 17;
+	bool is_signature_required = 18;
+	bool is_weekend_delivery = 19;
+	bool is_residential_delivery = 20;
+	bool is_inside_delivery = 21;
+	bool is_liftgate_required = 22;
+	bool is_call_before_delivery = 23;
+	bool is_call_after_delivery = 24;
+	int32 minimum_temperator = 25;
+	int32 maximum_temperator = 26;
+}

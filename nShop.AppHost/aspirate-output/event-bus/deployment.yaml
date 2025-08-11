@@ -1,0 +1,33 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-bus
+  labels:
+    app: event-bus
+spec:
+  minReadySeconds: 60
+  replicas: 1
+  selector:
+    matchLabels:
+      app: event-bus
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: event-bus
+    spec:
+      containers:
+      - name: event-bus
+        image: docker.io/confluentinc/confluent-local:7.7.1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: tcp
+          containerPort: 9092
+        - name: internal
+          containerPort: 9093
+        envFrom:
+        - configMapRef:
+            name: event-bus-env
+      terminationGracePeriodSeconds: 180

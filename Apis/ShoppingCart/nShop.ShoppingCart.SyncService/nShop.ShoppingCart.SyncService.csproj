@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-nShop.ShoppingCart.SyncService-68af3484-5aaf-400c-899a-1f8cbad22780</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="15.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.6" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="9.0.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Infrastructure\nShop.Infrastructure.KafkaPullService\nShop.Infrastructure.KafkaPullService.csproj" />
+    <ProjectReference Include="..\..\Catalog\nShop.Catalog.Abstractions\nShop.Catalog.Abstractions.csproj" />
+    <ProjectReference Include="..\nShop.ShoppingCart.Abstractions\nShop.ShoppingCart.Abstractions.csproj" />
+    <ProjectReference Include="..\nShop.ShoppingCart.Repository.MongoDb\nShop.ShoppingCart.Repository.MongoDb.csproj" />
+    <ProjectReference Include="..\nShop.ShoppingCart.Repository\nShop.ShoppingCart.Repository.csproj" />
+  </ItemGroup>
+</Project>

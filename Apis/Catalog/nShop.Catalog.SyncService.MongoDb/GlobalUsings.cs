@@ -1,0 +1,10 @@
+﻿global using AutoMapper;
+global using Microsoft.Extensions.Logging;
+global using MongoDB.Driver;
+global using nShop.Catalog.DomainEvents;
+global using nShop.Catalog.SyncService.Abstractions;
+global using MongoDB.Driver.Linq;
+global using System;
+global using System.Linq;
+global using System.Threading.Tasks;
+global using nShop.Catalog.Client.Abstractions.Dtos;

@@ -1,0 +1,247 @@
+syntax = "proto3";
+
+option csharp_namespace = "nShop.Inventory.API";
+
+package inventory;
+
+service InventoryService {
+  rpc OpenWarehouse (GrpcOpenWarehouseRequest) returns (GrpcOpenWarehouseReply);
+  rpc CloseWarehouse (GrpcCloseWarehouseRequest) returns (GrpcCloseWarehouseReply);
+
+  rpc OpenArea (GrpcOpenAreaRequest) returns (GrpcOpenAreaReply);
+  rpc CloseArea (GrpcCloseAreaRequest) returns (GrpcCloseAreaReply);
+
+  rpc CreateGoods (GrpcCreateGoodsRequest) returns (GrpcCreateGoodsReply);
+
+  rpc CreateReceiptNote (GrpcCreateReceiptNoteRequest) returns (GrpcCreateReceiptNoteReply);
+  rpc CreateDeliveryNote (GrpcCreateDeliveryNoteRequest) returns (GrpcCreateDeliveryNoteReply);
+
+  rpc GetGoodsQuantity (GrpcGetGoodsQuantityRequest) returns (GrpcGetGoodsQuantityReply);
+  rpc GetGoodsQuantityInWarehouse (GrpcGetGoodsQuantityInWarehouseRequest) returns (GrpcGetGoodsQuantityReply);
+}
+
+message GrpcAddress {
+  string street = 1;
+  string city = 2;
+  string state = 3;
+  string country = 4;
+  string zipcode = 5;
+}
+
+message GrpcWarehouse {
+  string id = 1;
+  string tenant_id = 2;
+  string name = 3;
+  string code = 4;
+  GrpcAddress address = 5;
+}
+
+message GrpcWarehouseList {
+  repeated GrpcWarehouse warehouses = 1;
+}
+
+message GrpcArea {
+  string id = 1;
+  string name = 2;
+  string code = 3;
+  bool is_default = 4;
+  string warehouse_id = 5;
+}
+
+message GrpcAreaList {
+  repeated GrpcArea areas = 1;
+}
+
+message GrpcOpenWarehouseRequest {
+  string tenant_id = 1;
+  string name = 2;
+  string code = 3;
+  string description = 4;
+  GrpcAddress address = 5;
+}
+
+message GrpcOpenWarehouseReply {
+  string id = 1;
+  string default_area_id = 2;
+}
+
+message GrpcCloseWarehouseRequest {
+  string id = 1;
+}
+
+message GrpcCloseWarehouseReply {
+	bool success = 1;
+	string error_code = 2;
+	string error_message = 3;
+}
+
+message GrpcOpenAreaRequest {
+  string name = 1;
+  string code = 2;
+  string warehouse_id = 3;
+}
+
+message GrpcOpenAreaReply {
+  string id = 1;
+}
+
+message GrpcCloseAreaRequest {
+  string id = 1;
+}
+
+message GrpcCloseAreaReply {
+	bool success = 1;
+	string error_code = 2;
+	string error_message = 3;
+}
+
+message GrpcGoods {
+  string variant_id = 1;
+  string product_id = 2;
+  string tenant_id = 3;
+  string name = 4;
+  string sku = 5;
+  string description = 6;
+  string area_id = 7;
+}
+
+message GrpcGoodsList {
+  repeated GrpcGoods goods = 1;
+}
+
+message GrpcCreateGoodsRequest {
+  string variant_id = 1;
+  string product_id = 2;
+  string tenant_id = 3;
+  string name = 4;
+  string sku = 5;
+  string description = 6;
+  string area_id = 7;
+}
+
+message GrpcCreateGoodsReply {
+}
+
+message GrpcReceiptNoteItem {
+  string id = 1;
+  string goods_id = 2;
+  string goods_name = 3;
+  int64 quantity = 4;
+  double unit_price = 6;
+  string unit = 7;
+  string lot_number = 8;
+  string expiry_date = 9;
+  string notes = 10;
+}
+
+message GrpcReceiptNote {
+  string id = 1;
+  string tenant_id = 2;
+  string reference_code = 3;
+  string received_at = 4;
+  string delivery_person = 5;
+  string warehouse_id = 6;
+  string area_id = 7;
+  string contract = 8;
+  string notes = 9;
+  string created_by = 10;
+  string created_at = 11;
+  repeated GrpcReceiptNoteItem items = 12;
+}
+
+message GrpcCreateReceiptNoteRequest {
+  string tenant_id = 1;
+  string reference_code = 2;
+  string created_at = 3;
+  string created_by = 4;
+  string warehouse_id = 5;
+  string area_id = 6;
+  string contract = 7;
+  string notes = 8;
+  string delivery_person = 9;
+  string supplier_id = 10;
+  repeated GrpcReceiptNoteItem items = 11;
+}
+
+message GrpcCreateReceiptNoteReply {
+  string id = 1;
+}
+
+message GrpcDeliveryNoteItem {
+  string id = 1;
+  string delivery_note_id = 2;
+  string goods_id = 3;
+  string goods_name = 4;
+  int64 quantity = 5;
+  double unit_price = 6;
+  string unit = 7;
+  string notes = 8;
+}
+
+message GrpcDeliveryNoteItemRequest {
+  string id = 1;
+  string goods_id = 2;
+  int64 quantity = 3;
+  string unit = 4;
+  string notes = 5;
+  string from_receipt_note_item_id = 6;
+}
+
+message GrpcDeliveryNote {
+  string id = 1;
+  string tenant_id = 2;
+  string reference_code = 3;
+  string delivered_at = 4;
+  string warehouse_id = 5;
+  string area_id = 6;
+  string contract = 7;
+  string notes = 8;
+  string created_by = 9;
+  string created_at = 10;
+  string order_id = 11;
+  repeated GrpcDeliveryNoteItem items = 12;
+}
+
+enum ReceiptNoteItemPickupPolicy {
+  PICKUP_POLICY_AUTO = 0;
+  PICKUP_POLICY_OLDEST_EXPIRY_DATE = 1;
+  PICKUP_POLICY_OLDEST_IMPORT_DATE = 2;
+  PICKUP_POLICY_OLDEST_LOT_NUMBER = 3;
+  PICKUP_POLICY_MANUAL = 4;
+}
+
+message GrpcCreateDeliveryNoteRequest {
+  string id = 1;
+  string tenant_id = 2;
+  string reference_code = 3;
+  string delivery_date = 4;
+  string delivery_person = 5;
+  string warehouse_id = 6;
+  string area_id = 7;
+  string contract = 8;
+  string notes = 9;
+  string created_by = 10;
+  string created_at = 11;
+  string order_id = 12;
+  repeated GrpcDeliveryNoteItemRequest items = 13;
+  ReceiptNoteItemPickupPolicy pickup_policy = 14;
+}
+
+message GrpcCreateDeliveryNoteReply {
+}
+
+message GrpcGetGoodsQuantityRequest {
+  string tenant_id = 1;
+  repeated string goods_ids = 2;
+}
+
+message GrpcGetGoodsQuantityInWarehouseRequest {
+  string warehouse_id = 1;
+  string tenant_id = 2;
+  repeated string goods_ids = 3;
+}
+
+message GrpcGetGoodsQuantityReply {
+  map<string, int64> goods_quantity = 1;
+}
+

@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Sdk Name="Aspire.AppHost.Sdk" Version="9.0.0" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsAspireHost>true</IsAspireHost>
+    <UserSecretsId>bc4a44f1-a144-4997-ae91-7e2b2259d697</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Apis\Catalog\nShop.Catalog.SyncService\nShop.Catalog.SyncService.csproj" />
+    <ProjectReference Include="..\Apis\Inventory\nShop.Inventory.API\nShop.Inventory.API.csproj" />
+    <ProjectReference Include="..\Apis\Shipping\nShop.Shipping.Api\nShop.Shipping.Api.csproj" />
+    <ProjectReference Include="..\Apis\ShoppingCart\nShop.ShoppingCart.API\nShop.ShoppingCart.API.csproj" />
+    <ProjectReference Include="..\Apis\ShoppingCart\nShop.ShoppingCart.SyncService\nShop.ShoppingCart.SyncService.csproj" />
+    <ProjectReference Include="..\Aspire\nShop.Aspire.EventStoreDB\nShop.Aspire.EventStoreDB.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\Apis\Catalog\nShop.Catalog.API\nShop.Catalog.API.csproj" />
+    <ProjectReference Include="..\nShop.Shared\nShop.Shared.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\UI\nShop.Web\nShop.Web.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="9.3.1" />
+    <PackageReference Include="Aspire.Hosting.Elasticsearch" Version="9.0.0-preview.5.24551.3" />
+    <PackageReference Include="Aspire.Hosting.Kafka" Version="9.3.1" />
+    <PackageReference Include="Aspire.Hosting.MongoDB" Version="9.3.1" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="9.3.1" />
+    <PackageReference Include="Aspire.Hosting.Redis" Version="9.3.1" />
+    <PackageReference Include="AspNetCore.HealthChecks.EventStore.gRPC" Version="9.0.0" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.71.0" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.71.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.72.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Services\" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+﻿global using MediatR;
+global using nShop.Catalog.Aggregates;
+global using nShop.Catalog.DomainEvents;
+global using nShop.Catalog.Responses;
+global using nShop.Core.SeedWork;
+global using nShop.Tenancy.Abstractions;
+global using System;
+global using System.Collections.Generic;
+global using System.Linq;
+global using System.Threading.Tasks;

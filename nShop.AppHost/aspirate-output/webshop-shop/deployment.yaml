@@ -1,0 +1,35 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webshop-shop
+  labels:
+    app: webshop-shop
+spec:
+  minReadySeconds: 60
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webshop-shop
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: webshop-shop
+    spec:
+      containers:
+      - name: webshop-shop
+        image: localhost:51396/nshop/webshop-shop:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: https
+          containerPort: 8443
+        envFrom:
+        - configMapRef:
+            name: webshop-shop-env
+        - secretRef:
+            name: webshop-shop-secrets
+      terminationGracePeriodSeconds: 180

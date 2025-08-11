@@ -1,0 +1,31 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-snapshot
+  labels:
+    app: event-snapshot
+spec:
+  minReadySeconds: 60
+  replicas: 1
+  selector:
+    matchLabels:
+      app: event-snapshot
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: event-snapshot
+    spec:
+      containers:
+      - name: event-snapshot
+        image: docker.io/library/redis:7.4
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: tcp
+          containerPort: 6379
+        envFrom:
+        - configMapRef:
+            name: event-snapshot-env
+      terminationGracePeriodSeconds: 180

@@ -1,0 +1,30 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shopping-cart-sync-service
+  labels:
+    app: shopping-cart-sync-service
+spec:
+  minReadySeconds: 60
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shopping-cart-sync-service
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: shopping-cart-sync-service
+    spec:
+      containers:
+      - name: shopping-cart-sync-service
+        image: localhost:51396/nshop/shopping-cart-sync-service:latest
+        imagePullPolicy: IfNotPresent
+        envFrom:
+        - configMapRef:
+            name: shopping-cart-sync-service-env
+        - secretRef:
+            name: shopping-cart-sync-service-secrets
+      terminationGracePeriodSeconds: 180

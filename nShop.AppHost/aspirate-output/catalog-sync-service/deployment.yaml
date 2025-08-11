@@ -1,0 +1,35 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-sync-service
+  labels:
+    app: catalog-sync-service
+spec:
+  minReadySeconds: 60
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog-sync-service
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: catalog-sync-service
+    spec:
+      containers:
+      - name: catalog-sync-service
+        image: localhost:51396/nshop/catalog-sync-service:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: https
+          containerPort: 8443
+        envFrom:
+        - configMapRef:
+            name: catalog-sync-service-env
+        - secretRef:
+            name: catalog-sync-service-secrets
+      terminationGracePeriodSeconds: 180

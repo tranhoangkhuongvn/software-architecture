@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>$(MSBuildProjectName.Replace(" ", "_").Replace(".Abstractions", ""))</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Commands\**" />
+    <Compile Remove="Validators\**" />
+    <EmbeddedResource Remove="Commands\**" />
+    <EmbeddedResource Remove="Validators\**" />
+    <None Remove="Commands\**" />
+    <None Remove="Validators\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\nShop.Core.Api.Abstractions\nShop.Core.Api.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\nShop.Core\nShop.Core.csproj" />
+    <ProjectReference Include="..\..\..\nShop.Shared\nShop.Shared.csproj" />
+    <ProjectReference Include="..\..\..\Tenancy\nShop.Tenancy.Abstractions\nShop.Tenancy.Abstractions.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="15.0.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.0.0" />
+    <PackageReference Include="MediatR" Version="13.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Queries\Models\" />
+  </ItemGroup>
+</Project>

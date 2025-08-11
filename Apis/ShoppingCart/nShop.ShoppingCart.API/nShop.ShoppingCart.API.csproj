@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Protobuf Include="Protos\shoppingcart.proto" GrpcServices="Server" Access="Internal" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="15.0.0" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.71.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.72.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\nShop.Shared\nShop.Shared.csproj" />
+    <ProjectReference Include="..\nShop.ShoppingCart.Abstractions\nShop.ShoppingCart.Abstractions.csproj" />
+    <ProjectReference Include="..\nShop.ShoppingCart.Repository.MongoDb\nShop.ShoppingCart.Repository.MongoDb.csproj" />
+    <ProjectReference Include="..\nShop.ShoppingCart.Repository\nShop.ShoppingCart.Repository.csproj" />
+  </ItemGroup>
+</Project>

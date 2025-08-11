@@ -1,0 +1,13 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo-db
+spec:
+  type: ClusterIP
+  selector:
+    app: mongo-db
+  ports:
+  - name: tcp
+    port: 56887
+    targetPort: 27017

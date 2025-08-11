@@ -1,0 +1,48 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: event-store
+  labels:
+    app: event-store
+spec:
+  serviceName: "event-store"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: event-store
+  template:
+    metadata:
+      labels:
+        app: event-store
+    spec:
+      containers:
+        - name: event-store
+          image: docker.io/eventstore/eventstore:24.6.0-jammy
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 1113
+            - containerPort: 2113
+          envFrom:
+            - configMapRef:
+                name: event-store-env
+          volumeMounts:
+            - name: eventstore-volume-data
+              mountPath: /var/lib/eventstore-data
+            - name: eventstore-volume-logs
+              mountPath: /var/log/eventstore
+  volumeClaimTemplates:
+    - metadata:
+        name: eventstore-volume-data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi
+    - metadata:
+        name: eventstore-volume-logs
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi

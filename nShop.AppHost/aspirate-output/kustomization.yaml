@@ -1,0 +1,22 @@
+namespace: nshop
+
+resources:
+- cache
+- event-snapshot
+- event-store
+- event-bus
+- mongo-db
+- elasticsearch
+- catalog-sync-service
+- shopping-cart-sync-service
+- catalog-api
+- shopping-cart-api
+- inventory-api
+- webshop-shop
+- namespace.yaml
+- dashboard.yaml
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+

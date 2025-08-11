@@ -1,0 +1,72 @@
+{
+  "projectPath": ".",
+  "inputPath": "aspirate-output",
+  "outputPath": "aspirate-output",
+  "namespace": "nshop",
+  "containerRegistry": "localhost:51396",
+  "containerImageTags": [
+    "latest"
+  ],
+  "imagePullPolicy": "IfNotPresent",
+  "containerBuilder": "docker",
+  "containerRepositoryPrefix": "nshop",
+  "kubeContext": "minikube",
+  "outputFormat": "kustomize",
+  "skipFinalKustomizeGeneration": false,
+  "privateRegistryEmail": "aspir8@aka.ms",
+  "includeDashboard": true,
+  "useCustomNamespace": true,
+  "secrets": {
+    "salt": "fHcAMHVAYdagKaPt",
+    "hash": "NbxmtySjghzYRyorjaaAM0rS53\u002BpSbqB\u002BFFBB8cbTrs=",
+    "secrets": {
+      "mongo-db-password": {
+        "value": "fHcAMHVAYdagKaPtoNjyo2I8CSz8q5SeX3VOEm4HcUvu0GGvkGC02rGjCMQQwRnm1Yw="
+      },
+      "elasticsearch-password": {
+        "value": "fHcAMHVAYdagKaPtlNOo6fj6L3fJjfM2DQ86UUAGAEPA/xKJpmO667WrKJBdu1qXh\u002Bs="
+      },
+      "cache": {},
+      "event-snapshot": {},
+      "event-store": {},
+      "event-bus": {},
+      "mongo-db": {},
+      "elasticsearch": {},
+      "catalog-sync-service": {
+        "ConnectionStrings__mongo-db": "fHcAMHVAYdagKaPt7OxtoRKJ4vqeKPVX92FECHoLL0LDwjbByx2Q/bmEIYsc7kvKtqlgbcbHyIN1IjMgvqwNtfrCYvVqcLbwxqQtUS9j9DXFPYMYdq0qTYMJ8Nkt9PXJsObu3csgunUj\u002BeK1uB5IJ1TiOhtqlNOrKiJXwacq",
+        "ConnectionStrings__cache": "fHcAMHVAYdagKaPtYdPvpsDVfO2e4KEr/MHu4nQFIk3JnGLI0ws=",
+        "ConnectionStrings__event-bus": "fHcAMHVAYdagKaPtatfoAxQPHQ3luBU0sZoQbHISJEvYizaOlwjIqe3f",
+        "ConnectionStrings__elasticsearch": "fHcAMHVAYdagKaPtVzV2fp4LnvQC/chJUUnXTX8QNVWWiXueiFOC7b2OdeYHzB3IrZkne\u002BPe/6FWC1Vt/cFchO/RR/RkbaX2iLMqCmg2pDfLMNJd"
+      },
+      "shopping-cart-sync-service": {
+        "ConnectionStrings__mongo-db": "fHcAMHVAYdagKaPt7OxtoRKJ4vqeKPVX92FECHoLL0LDwjbByx2Q/bmEIYsc7kvKtqlgbcbHyIN1IjMgvqwNtfrCYvVqcLbwxqQtUS9j9DXFPYMYdq0qTYMJ8Nkt9PXJsObu3csgunUj\u002BeK1uB5IJ1TiOhtqlNOrKiJXwacq",
+        "ConnectionStrings__cache": "fHcAMHVAYdagKaPtYdPvpsDVfO2e4KEr/MHu4nQFIk3JnGLI0ws=",
+        "ConnectionStrings__event-bus": "fHcAMHVAYdagKaPtatfoAxQPHQ3luBU0sZoQbHISJEvYizaOlwjIqe3f"
+      },
+      "catalog-api": {
+        "ConnectionStrings__cache": "fHcAMHVAYdagKaPtYdPvpsDVfO2e4KEr/MHu4nQFIk3JnGLI0ws=",
+        "ConnectionStrings__event-bus": "fHcAMHVAYdagKaPtatfoAxQPHQ3luBU0sZoQbHISJEvYizaOlwjIqe3f",
+        "ConnectionStrings__mongo-db": "fHcAMHVAYdagKaPt7OxtoRKJ4vqeKPVX92FECHoLL0LDwjbByx2Q/bmEIYsc7kvKtqlgbcbHyIN1IjMgvqwNtfrCYvVqcLbwxqQtUS9j9DXFPYMYdq0qTYMJ8Nkt9PXJsObu3csgunUj\u002BeK1uB5IJ1TiOhtqlNOrKiJXwacq",
+        "ConnectionStrings__event-store": "fHcAMHVAYdagKaPtfLyDY9/GwSfemtpRoL9HsHIXJUeWiXueklef7fmeO94X6EGWxe5mBsb5/v12DRgmrg==",
+        "ConnectionStrings__event-snapshot": "fHcAMHVAYdagKaPtK3jiHEofbiayO0aiqy5okHISJEvYiyeVhUKC8buZdYdWukI=",
+        "ConnectionStrings__elasticsearch": "fHcAMHVAYdagKaPtVzV2fp4LnvQC/chJUUnXTX8QNVWWiXueiFOC7b2OdeYHzB3IrZkne\u002BPe/6FWC1Vt/cFchO/RR/RkbaX2iLMqCmg2pDfLMNJd"
+      },
+      "shopping-cart-api": {
+        "ConnectionStrings__cache": "fHcAMHVAYdagKaPtYdPvpsDVfO2e4KEr/MHu4nQFIk3JnGLI0ws=",
+        "ConnectionStrings__event-bus": "fHcAMHVAYdagKaPtatfoAxQPHQ3luBU0sZoQbHISJEvYizaOlwjIqe3f",
+        "ConnectionStrings__mongo-db": "fHcAMHVAYdagKaPt7OxtoRKJ4vqeKPVX92FECHoLL0LDwjbByx2Q/bmEIYsc7kvKtqlgbcbHyIN1IjMgvqwNtfrCYvVqcLbwxqQtUS9j9DXFPYMYdq0qTYMJ8Nkt9PXJsObu3csgunUj\u002BeK1uB5IJ1TiOhtqlNOrKiJXwacq"
+      },
+      "inventory-api": {
+        "ConnectionStrings__cache": "fHcAMHVAYdagKaPtYdPvpsDVfO2e4KEr/MHu4nQFIk3JnGLI0ws=",
+        "ConnectionStrings__event-bus": "fHcAMHVAYdagKaPtatfoAxQPHQ3luBU0sZoQbHISJEvYizaOlwjIqe3f",
+        "ConnectionStrings__mongo-db": "fHcAMHVAYdagKaPt7OxtoRKJ4vqeKPVX92FECHoLL0LDwjbByx2Q/bmEIYsc7kvKtqlgbcbHyIN1IjMgvqwNtfrCYvVqcLbwxqQtUS9j9DXFPYMYdq0qTYMJ8Nkt9PXJsObu3csgunUj\u002BeK1uB5IJ1TiOhtqlNOrKiJXwacq",
+        "ConnectionStrings__event-store": "fHcAMHVAYdagKaPtfLyDY9/GwSfemtpRoL9HsHIXJUeWiXueklef7fmeO94X6EGWxe5mBsb5/v12DRgmrg==",
+        "ConnectionStrings__event-snapshot": "fHcAMHVAYdagKaPtK3jiHEofbiayO0aiqy5okHISJEvYiyeVhUKC8buZdYdWukI="
+      },
+      "webshop-shop": {
+        "ConnectionStrings__cache": "fHcAMHVAYdagKaPtYdPvpsDVfO2e4KEr/MHu4nQFIk3JnGLI0ws="
+      }
+    }
+  },
+  "processAllComponents": true
+}
